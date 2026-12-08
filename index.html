@@ -105,6 +105,8 @@ h1,h2,h3,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1180px,90
 .track:hover .track-title{color:#fff}
 .track.on .track-title{color:var(--ink);text-shadow:2px 2px 0 var(--ember)}.track.on .track-num{color:var(--accent)}
 .track-time{color:var(--muted);text-align:right}
+.ft{display:inline-block;margin-left:.55em;font:italic 400 clamp(15px,1.5vw,19px)/1.2 Georgia,serif;letter-spacing:0;color:var(--accent);text-shadow:none;vertical-align:.35em}
+@media(max-width:720px){.ft{display:block;margin:4px 0 0}}
 .eq{display:none;align-items:end;gap:3px;height:16px}.eq i{width:3px;background:var(--ember);animation:eq .9s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
 @keyframes eq{from{height:20%}to{height:100%}}
 .track.play .num-t{display:none}.track.play .eq{display:inline-flex}
@@ -166,7 +168,7 @@ h1,h2,h3,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1180px,90
   <div class="ph"><img src="a1.jpg" alt="Club de playa con sombrillas cerradas al atardecer" loading="lazy"><img src="a2.jpg" alt="Arquitectura frente al mar" loading="lazy"><img src="a3.jpg" alt="Habitación abierta al mar con luz suave" loading="lazy"><img src="a4.jpg" alt="Pabellón de espejos en la arena" loading="lazy"></div>
  </article>
  <article class="side b">
-  <div class="copy"><p class="when">Lado B, de noche</p><h3>Boca Chica</h3><p>Un lugar que se siente como un recuerdo que extrañas. Luces de motel, agua azul y la madrugada que no se acaba.</p><p class="on-side">Aquí: dreamland, zero sentimientos, piensas en mi, lmk..., casa de tu pai, claridad.</p></div>
+  <div class="copy"><p class="when">Lado B, de noche</p><h3>Boca Chica</h3><p>Un lugar que se siente como un recuerdo que extrañas. Luces de motel, agua azul y la madrugada que no se acaba.</p><p class="on-side">Aquí: dreamland, zero sentimientos, piensas en mi, lmk... featuring Kiko El Crazy, casa de tu pai, claridad.</p></div>
   <div class="ph"><img src="b1.jpg" alt="Mujer sentada en un techo de noche" loading="lazy"><img src="b2.jpg" alt="Motel rosado bajo cielo azul" loading="lazy"><img src="b3.jpg" alt="Piscina de noche con luces amarillas" loading="lazy"><img src="b4.jpg" alt="Ventana de azulejos verdes frente al atardecer" loading="lazy"></div>
  </article>
  <div class="brand"><p>El brand book tiene todo el look del álbum, si quieres verlo completo.</p><a class="btn" href="https://yocaptainjoe.github.io/venno-brand-book/#intro" target="_blank" rel="noopener">Ver brand book <span aria-hidden="true">↗</span></a></div>
@@ -201,13 +203,13 @@ h1,h2,h3,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1180px,90
 <audio id="au" preload="metadata" playsinline></audio>
 <script>
 {
-const T=[["lmk...","01-lmk.mp3",137],["ahora le da","02-ahora-le-da.mp3",125],["ibiza","03-ibiza.mp3",150],["zero sentimientos","04-zero-sentimientos.mp3",145],["piensas en mi","05-piensas-en-mi.mp3",94],["lo que pase","06-lo-que-pase.mp3",167],["claridad","07-claridad.mp3",151],["dreamland","08-dreamland.mp3",145],["casa de tu pai","09-casa-de-tu-pai.mp3",160]];
+const T=[["lmk...","01-lmk.mp3",137,"Kiko El Crazy"],["ahora le da","02-ahora-le-da.mp3",125],["ibiza","03-ibiza.mp3",150],["zero sentimientos","04-zero-sentimientos.mp3",145],["piensas en mi","05-piensas-en-mi.mp3",94],["lo que pase","06-lo-que-pase.mp3",167],["claridad","07-claridad.mp3",151],["dreamland","08-dreamland.mp3",145],["casa de tu pai","09-casa-de-tu-pai.mp3",160]];
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const PLAY='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
 const DL='<svg viewBox="0 0 16 16"><path d="M8 1.5v9M4 6.5l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const $=id=>document.getElementById(id);
 const list=$("list"),au=$("au"),dock=$("dock"),dT=$("dT"),dPP=$("dPP"),dBar=$("dBar"),dTime=$("dTime");
-list.innerHTML=T.map((t,i)=>`<div class="track" role="button" tabindex="0" data-i="${i}"><span class="track-num"><span class="num-t">${String(i+1).padStart(2,"0")}</span><span class="eq"><i></i><i></i><i></i></span></span><span><span class="track-title">${t[0]}</span><span class="pg"><b></b></span></span><span class="track-time">${fmt(t[2])}</span><span class="track-icon" aria-hidden="true">${PLAY}</span><a class="dl" href="${t[1]}" download="VENNO - ${t[0]} (demo).mp3" target="_blank" rel="noopener" aria-label="Descargar ${t[0]}" title="Descargar">${DL}</a></div>`).join("");
+list.innerHTML=T.map((t,i)=>`<div class="track" role="button" tabindex="0" data-i="${i}"><span class="track-num"><span class="num-t">${String(i+1).padStart(2,"0")}</span><span class="eq"><i></i><i></i><i></i></span></span><span><span class="track-title">${t[0]}${t[3]?`<span class="ft">featuring ${t[3]}</span>`:""}</span><span class="pg"><b></b></span></span><span class="track-time">${fmt(t[2])}</span><span class="track-icon" aria-hidden="true">${PLAY}</span><a class="dl" href="${t[1]}" download="VENNO - ${t[0]}${t[3]?" (featuring "+t[3]+")":""} (demo).mp3" target="_blank" rel="noopener" aria-label="Descargar ${t[0]}" title="Descargar">${DL}</a></div>`).join("");
 list.addEventListener("click",e=>{if(e.target.closest(".dl"))e.stopPropagation()},true);
 const rows=[...list.children].map(r=>({r,ic:r.querySelector(".track-icon"),bar:r.querySelector(".pg b"),t:r.querySelector(".track-time")}));
 let cur=-1,shown=-2,retry=0;
@@ -215,12 +217,12 @@ let cur=-1,shown=-2,retry=0;
 const ui=()=>{const pl=cur>=0&&!au.paused,key=cur*2+(pl?1:0);if(key===shown)return;shown=key;
   rows.forEach((o,i)=>{const on=i===cur,p=on&&pl;o.r.classList.toggle("on",on);o.r.classList.toggle("play",p);o.r.setAttribute("aria-pressed",String(p));o.ic.innerHTML=p?PAUSE:PLAY;if(!on){o.bar.style.transform="scaleX(0)";o.t.textContent=fmt(T[i][2])}});
   dock.hidden=cur<0;document.body.classList.toggle("playing",cur>=0);
-  if(cur>=0){dT.textContent=T[cur][0];dPP.innerHTML=pl?PAUSE:PLAY;dPP.setAttribute("aria-label",pl?"Pausa":"Reproducir")}else dBar.style.transform="scaleX(0)"};
+  if(cur>=0){dT.textContent=T[cur][0]+(T[cur][3]?" featuring "+T[cur][3]:"");dPP.innerHTML=pl?PAUSE:PLAY;dPP.setAttribute("aria-label",pl?"Pausa":"Reproducir")}else dBar.style.transform="scaleX(0)"};
 
 /* Lock screen / car / Bluetooth */
 const ms="mediaSession" in navigator?navigator.mediaSession:null;
 const art=f=>new URL(f,location.href).href;
-const meta=i=>{if(!ms)return;try{ms.metadata=new MediaMetadata({title:T[i][0],artist:"VENNO",album:"Hoy Se Bebe, Mañana Vemo",artwork:[{src:art("cover-512.jpg"),sizes:"512x512",type:"image/jpeg"},{src:art("ag-512.jpg"),sizes:"512x512",type:"image/jpeg"}]})}catch(e){}};
+const meta=i=>{if(!ms)return;try{ms.metadata=new MediaMetadata({title:T[i][0],artist:T[i][3]?"VENNO featuring "+T[i][3]:"VENNO",album:"Hoy Se Bebe, Mañana Vemo",artwork:[{src:art("cover-512.jpg"),sizes:"512x512",type:"image/jpeg"},{src:art("ag-512.jpg"),sizes:"512x512",type:"image/jpeg"}]})}catch(e){}};
 const pos=()=>{if(!ms||!ms.setPositionState)return;const d=au.duration;if(!isFinite(d)||d<=0)return;try{ms.setPositionState({duration:d,position:Math.min(Math.max(au.currentTime,0),d),playbackRate:au.playbackRate||1})}catch(e){}};
 const play=()=>{const p=au.play();if(p&&p.catch)p.catch(()=>{})};
 
