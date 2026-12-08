@@ -6,25 +6,29 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#120e1a">
 <title>VENNO × Alex Gárgolas</title>
-<meta name="claude:search" content="A private album presentation page for a music industry contact, with an album concept, a short note on the features being sought, and nine playable demo tracks with downloads. Dark night-sky design in purple and neon red with an anime-style portrait. Also a listening page, EPK or pitch link.">
+<meta name="claude:search" content="A private album presentation page for a music industry contact, with a short personal letter, nine playable demo tracks with downloads, and the album's day and night visual world. Retro anime poster look in deep purple with neon pink and a sunset stripe. Also a listening page, EPK or pitch link.">
 <style>
-/* VOICE: Roberto presenting the album to a veteran who connects artists; respectful, direct
-   IDEA: the album's night, plus the ask: help bring the right voices to the right song
-   PICTURE: his neon anime portrait, floating, with a scanline + neon edge
-   COLOUR and TYPE: #120e1a night, venom purple #c49cff, neon red #ff3d6e; Artico, Georgia, mono */
+/* VOICE: a personal letter from Roberto to Alex, short and sure
+   IDEA: a 90s anime poster / cel: ink outlines, offset colour, sunset stripes, grain
+   PICTURE: his portrait, still, with only clouds drifting and signs glowing
+   COLOUR and TYPE: night #120e1a, venom purple #c49cff, neon pink #ff3d6e, cream #fff1e0; Artico display, Georgia letter text
+   LAYOUT: letter + portrait, then the songs big, then the bridge, then day/night */
 @font-face{font-family:Artico;src:url(artico.woff) format('woff');font-display:swap}
-:root{color-scheme:dark;--accent:#c49cff;--glow:#3b1d66;--muted:#c9bfd0;--line:#ffffff24;--ink:#fff4ee;--bg:#120e1a;--ember:#ff3d6e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 95% 0%,var(--glow),transparent 40rem),var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+:root{color-scheme:dark;--accent:#c49cff;--glow:#3b1d66;--muted:#cbbfd3;--line:#ffffff1f;--ink:#fff1e0;--bg:#120e1a;--ember:#ff3d6e;--sun:#ffb05a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 95% 0%,var(--glow),transparent 40rem),var(--bg);color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 body.playing{padding-bottom:calc(83px + env(safe-area-inset-bottom))}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw);margin:auto}
-.mono,.button,.track-time,.track-num{font:700 11px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.11em}.tag{color:var(--accent)}
+body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1180px,90vw);margin:auto}
+.mono,.track-time{font:700 11px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em}.tag{color:var(--accent)}
+.stripe{position:relative;z-index:1;height:14px;margin:clamp(40px,6vw,72px) 0;background:linear-gradient(var(--accent) 0 3px,transparent 3px 5px,var(--ember) 5px 8px,transparent 8px 10px,var(--sun) 10px 12px,transparent 12px)}
+.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:400 15px/1 Artico,Arial,sans-serif;letter-spacing:-.01em;color:var(--bg);background:var(--ink);border:2px solid var(--ink);padding:14px 20px;box-shadow:5px 5px 0 var(--ember);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ember)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
 <style>
 .sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;will-change:transform;transform:translateZ(0)}
@@ -39,25 +43,24 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 <div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><canvas id="stars"></canvas></div>
 
 <style>
-.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;padding-top:calc(22px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
-.mast svg{display:block;width:101px;height:auto}.mast p{text-align:right}
-@media(max-width:720px){.mast{padding:16px 0;padding-top:calc(16px + env(safe-area-inset-top))}.mast svg{width:82px}.mast p{font-size:9px}}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;padding-top:calc(24px + env(safe-area-inset-top))}
+.mast svg{display:block;width:96px;height:auto}.mast p{font-style:italic;color:var(--muted);text-align:right}
+@media(max-width:720px){.mast{padding:16px 0;padding-top:calc(16px + env(safe-area-inset-top))}.mast svg{width:80px}.mast p{font-size:14px}}
 </style>
-<header class="wrap mast"><a href="#" aria-label="VENNO"><svg aria-label="VENNO" role="img" viewBox="42 5 3578 734" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" transform="translate(0 720) scale(1 -1)"><path d="M42 696V0H370L698 696H659L370 110L81 696Z"/><path d="M120 696H627V520H302V432H572V265H302V176H627V0H120Z" transform="translate(740 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(1480 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(2220 0)"/><path d="M370 715Q449 715 515.5 676Q582 637 621 570Q660 503 660 425V271Q660 193 621 126Q582 59 515.5 20Q449 -19 370 -19Q291 -19 224.5 20Q158 59 119 126Q80 193 80 271V425Q80 503 119 570Q158 637 224.5 676Q291 715 370 715ZM370 155Q417 155 447 189Q477 223 477 271V426Q477 475 447 508Q417 541 370 541Q322 541 292 508Q262 475 262 426V271Q262 223 292 189Q322 155 370 155Z" transform="translate(2960 0)"/></g></svg></a><p class="mono">Hoy Se Bebe, Mañana Vemo<br><span class="tag">Presentación privada</span></p></header>
+<header class="wrap mast"><a href="#" aria-label="VENNO"><svg aria-label="VENNO" role="img" viewBox="42 5 3578 734" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" transform="translate(0 720) scale(1 -1)"><path d="M42 696V0H370L698 696H659L370 110L81 696Z"/><path d="M120 696H627V520H302V432H572V265H302V176H627V0H120Z" transform="translate(740 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(1480 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(2220 0)"/><path d="M370 715Q449 715 515.5 676Q582 637 621 570Q660 503 660 425V271Q660 193 621 126Q582 59 515.5 20Q449 -19 370 -19Q291 -19 224.5 20Q158 59 119 126Q80 193 80 271V425Q80 503 119 570Q158 637 224.5 676Q291 715 370 715ZM370 155Q417 155 447 189Q477 223 477 271V426Q477 475 447 508Q417 541 370 541Q322 541 292 508Q262 475 262 426V271Q262 223 292 189Q322 155 370 155Z" transform="translate(2960 0)"/></g></svg></a><p>Hoy Se Bebe, Mañana Vemo</p></header>
 
 <main class="wrap">
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,68px);align-items:center;padding:clamp(36px,5.4vw,80px) 0 42px}
-.hero h1{font:400 clamp(3.6rem,7vw,7.7rem)/.88 Artico,Arial,sans-serif;letter-spacing:-.08em;text-transform:lowercase;margin:12px 0 17px;overflow-wrap:anywhere}
-.hero .note{font-size:clamp(17px,1.6vw,21px);max-width:42ch}
-.concept{color:var(--muted);font-size:14px;margin:14px 0 21px;max-width:53ch}
-.button{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#150f1f;background:var(--accent);border:1px solid var(--accent);padding:12px 16px}
-.button:hover{background:var(--ink);border-color:var(--ink)}
-.art{position:relative;min-width:0}
-.frame{position:relative;overflow:visible}
-.frame::before{content:"";position:absolute;inset:-1px;background:linear-gradient(135deg,var(--accent),transparent 40%,transparent 60%,var(--ember));z-index:-1;filter:blur(18px);opacity:.6}
-.frame::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px);mix-blend-mode:multiply}
-.art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #ffffff3a}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(24px,4vw,56px) 0 0}
+.for{font-style:italic;color:var(--accent);font-size:20px}
+.hero h1{font:400 clamp(3.4rem,7.2vw,7.2rem)/.9 Artico,Arial,sans-serif;letter-spacing:-.06em;margin:6px 0 26px;color:var(--ink);text-shadow:3px 3px 0 var(--ember),6px 6px 0 #6b3bbf}
+.letter p{max-width:44ch;font-size:clamp(17px,1.5vw,19px)}.letter p+p{margin-top:14px}
+.letter .soft{color:var(--muted);font-size:16px}
+.hero .btn{margin-top:28px}
+.art{position:relative}
+.frame{position:relative;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--accent)}
+.frame::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000018 2px 3px)}
+.art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .live{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 .sky1,.sky2{position:absolute;top:0;height:30%;-webkit-mask:linear-gradient(#000 55%,#0000),linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 55%,#0000) intersect,linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000);mix-blend-mode:screen;opacity:.55}
 .sky1{left:20%;width:20%}.sky2{left:60%;width:33%}
@@ -72,126 +75,111 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 .s-top{left:0;top:0;width:15%;height:20%;background:radial-gradient(closest-side,#ff4fa055,#0000);animation-duration:2.2s;animation-delay:-.7s}
 .s-right{left:79%;top:58%;width:8%;height:20%;background:radial-gradient(closest-side,#ff5fa855,#0000);animation-duration:2.9s;animation-delay:-1.4s}
 @keyframes neon{0%,100%{opacity:.35}45%{opacity:1}50%{opacity:.55}53%{opacity:1}80%{opacity:.7}}
-.corner{position:absolute;width:18px;height:18px;border:2px solid var(--ember);z-index:2}.c1{top:-7px;left:-7px;border-right:0;border-bottom:0}.c2{bottom:-7px;right:-7px;border-left:0;border-top:0}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.facts li{border:1px solid var(--line);padding:7px 10px;color:var(--muted);font-size:10px}.facts b{color:var(--ink)}
-.art figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;color:var(--muted);font-size:10px}
-@media(max-width:720px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:26px 0 16px}.hero h1{font-size:clamp(3.2rem,12vw,5rem);margin:8px 0 12px}.concept{margin:11px 0 14px}.hero .note{font-size:16px}.art{order:-1}.art figcaption{padding:6px 0}.art figcaption .tag{display:none}}
+
+@media(max-width:720px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding-top:8px}.art{order:-1;margin-right:12px}.hero h1{font-size:clamp(3rem,14vw,4.6rem);margin-bottom:20px}.hero .btn{width:100%;justify-content:center}}
 </style>
 <section class="hero" aria-labelledby="artist">
- <div>
-  <p class="mono tag">VENNO × Alex Gárgolas</p>
+ <div class="letter">
+  <p class="for">Para</p>
   <h1 id="artist">Alex Gárgolas</h1>
-  <p class="note">Alex, te presento mi álbum: <i>Hoy Se Bebe, Mañana Vemo</i>. En este proyecto me atreví con sonidos distintos y vamos con una dirección creativa bien marcada. Muchas canciones tienen un ritmo arriba, pero las letras son más oscuras. Si tuviera que describirlo en una palabra, sería contraste. El álbum empieza de día en Casa de Campo y termina de noche en Boca Chica.</p>
-  <p class="concept">Estamos construyendo la identidad visual alrededor de esos dos lugares. Nuestro equipo de animación está creando un mundo para los videos y visualizers, con personajes y escenarios que se repiten a lo largo de todo el álbum.</p>
-  <ul class="facts mono"><li><b>19</b> canciones</li><li><b>9</b> demos aquí</li><li><b>21</b> min</li><li>Lado A <b>Madrugada</b></li><li>Lado B <b>Primera Luz</b></li><li>100% independiente</li></ul>
-  <a href="#listen" class="button">Escuchar los demos <span aria-hidden="true">↓</span></a>
+  <p>Alex, te quiero presentar mi álbum, <i>Hoy Se Bebe, Mañana Vemo</i>. En este proyecto me atreví con sonidos distintos. Muchas canciones tienen un ritmo arriba, pero las letras son más oscuras. Si tuviera que describirlo en una palabra, sería contraste.</p>
+  <p class="soft">Empieza de día en Casa de Campo y termina de noche en Boca Chica. Nuestro equipo de animación está creando ese mundo para los videos y visualizers.</p>
+  <a href="#listen" class="btn">Escuchar <span aria-hidden="true">↓</span></a>
  </div>
- <figure class="art"><div class="frame"><span class="corner c1"></span><span class="corner c2"></span><img src="alex-gargolas.jpg" alt="Alex Gárgolas en el mundo del álbum" width="900" height="900"><div class="live" aria-hidden="true"><div class="sky1"><div class="cl"></div></div><div class="sky2"><div class="cl"></div></div><i class="sign s-tiger"></i><i class="sign s-tokyo"></i><i class="sign s-sun"></i><i class="sign s-tower"></i><i class="sign s-top"></i><i class="sign s-right"></i></div></div><figcaption class="mono"><span>Alex Gárgolas en el mundo del álbum</span><span class="tag">東京 → Boca Chica</span></figcaption></figure>
+ <figure class="art"><div class="frame"><img src="alex-gargolas.jpg" alt="Alex Gárgolas en el mundo del álbum" width="900" height="900"><div class="live" aria-hidden="true"><div class="sky1"><div class="cl"></div></div><div class="sky2"><div class="cl"></div></div><i class="sign s-tiger"></i><i class="sign s-tokyo"></i><i class="sign s-sun"></i><i class="sign s-tower"></i><i class="sign s-top"></i><i class="sign s-right"></i></div></div></figure>
 </section>
 
+<div class="stripe" aria-hidden="true"></div>
+
 <style>
-.sides{padding:34px 0 44px;border-top:1px solid var(--line)}
-.sides-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.sides-h h2{font:400 clamp(2rem,4vw,3.6rem)/1 Georgia,serif;letter-spacing:-.055em;margin-top:10px}
-.sides-h p{color:var(--muted);font-size:14px;max-width:46ch}
-.side{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,44px);align-items:center;padding:22px 0}
-.side+.side{border-top:1px solid var(--line)}
-.side.b{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.side.b .copy{order:2}
-.side .k{font:400 clamp(2.6rem,5vw,4.6rem)/.9 Artico,Arial,sans-serif;letter-spacing:-.07em;text-transform:lowercase;margin:10px 0 12px}
-.side.a .k{color:#ffd9c2}.side.b .k{color:#a9c6ff}
-.side .copy p{font-size:clamp(16px,1.4vw,18px);max-width:40ch}
-.side .songs{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;padding:0;list-style:none}
-.side .songs li{border:1px solid var(--line);padding:6px 10px;font-size:10px;color:var(--muted)}
-.side .songs li b{color:var(--ink)}
-.ph{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:clamp(150px,16vw,220px) clamp(150px,16vw,220px);gap:8px}
-.ph img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid var(--line)}
-.ph img:first-child{grid-row:span 2}.ph img:last-child{grid-column:span 2}
-@media(max-width:720px){.side,.side.b{grid-template-columns:1fr;gap:16px}.side.b .copy{order:0}.ph{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}.ph img{aspect-ratio:3/4;height:auto}.ph img:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}.ph img:last-child{grid-column:auto}}
+.listen{scroll-margin-top:24px}
+.listen-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.listen h2,.bridge h2,.world h2{font:400 clamp(2.2rem,4.4vw,3.8rem)/1 Artico,Arial,sans-serif;letter-spacing:-.05em}
+.all{font-style:italic;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
+.track-list{border-top:2px solid var(--ink)}
+.track{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 56px 44px 40px;align-items:center;gap:10px;padding:16px 8px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:background .2s}
+.track::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ember);transform:scaleY(0);transition:transform .2s}
+.track:hover{background:#ffffff08}.track.on{background:linear-gradient(90deg,#c49cff1c,transparent 70%)}.track.on::before{transform:scaleY(1)}
+.track-num{font:italic 18px Georgia,serif;color:var(--muted)}
+.track-title{display:block;font:400 clamp(22px,3.1vw,36px)/1.05 Artico,Arial,sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere;transition:color .2s}
+.track:hover .track-title{color:#fff}
+.track.on .track-title{color:var(--ink);text-shadow:2px 2px 0 var(--ember)}.track.on .track-num{color:var(--accent)}
+.track-time{color:var(--muted);text-align:right}
+.eq{display:none;align-items:end;gap:3px;height:16px}.eq i{width:3px;background:var(--ember);animation:eq .9s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{height:20%}to{height:100%}}
+.track.play .num-t{display:none}.track.play .eq{display:inline-flex}
+.pg{display:block;height:2px;margin-top:10px;background:var(--line);overflow:hidden;visibility:hidden}.track.on .pg{visibility:visible}
+.pg b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--ember))}
+.track-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--ember)}
+.track.on .track-icon{background:var(--ember);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.track-icon svg{width:15px;height:15px}
+.dl{width:40px;height:40px;display:grid;place-items:center;color:var(--muted);text-decoration:none;border-radius:50%}.dl:hover{color:var(--ink);background:#ffffff10}.dl svg{width:15px;height:15px}
+.status{margin-top:16px;color:var(--muted);font-size:14px;max-width:80ch;font-style:italic}
+@media(max-width:720px){.track{grid-template-columns:30px minmax(0,1fr) 42px 34px;gap:8px;padding:14px 2px}.track-time{display:none}.track-num{font-size:15px}.track-icon{width:40px;height:40px}.dl{width:34px;height:34px}.listen-head{align-items:center}}
 </style>
-<section class="sides" aria-labelledby="sides-h">
- <div class="sides-h"><div><p class="mono tag">El mundo del álbum</p><h2 id="sides-h">Del día a la noche</h2></div><p>El álbum es de 19 canciones en dos lados. El lado A es el día; el lado B, la noche. Estas son las referencias con las que estamos construyendo cada mundo.</p></div>
+<section class="listen" id="listen" aria-labelledby="listen-heading">
+ <div class="listen-head"><h2 id="listen-heading">Las canciones</h2><a class="all" href="https://vennord.github.io/alex-gargolas/VENNO-Alex-Gargolas-demos.zip" download="VENNO x Alex Gargolas - demos.zip" target="_blank" rel="noopener">Descargar todas</a></div>
+ <div class="track-list" id="list"></div>
+ <p class="status">Son demos sin master; seguimos cerrando producción y grabación. Eddie Ortega se encarga del master del álbum. Entre sus créditos están las mezclas inmersivas de <span style="font-style:normal">X 100PRE</span> y <span style="font-style:normal">EL ÚLTIMO TOUR DEL MUNDO</span> de Bad Bunny, y trabajos con Drake, J Balvin, Nicky Jam, Anuel AA y Eladio Carrión.</p>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<style>
+.bridge{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+.bridge .body p{font-size:clamp(17px,1.5vw,20px);max-width:52ch}.bridge .body p+p{margin-top:14px}
+.bridge .sig{margin-top:26px;font:400 34px/1 Artico,Arial,sans-serif;letter-spacing:-.05em;color:var(--accent);transform:rotate(-3deg);transform-origin:left;display:inline-block}
+@media(max-width:720px){.bridge{grid-template-columns:1fr;gap:16px}}
+</style>
+<section class="bridge" aria-labelledby="bridge-h">
+ <h2 id="bridge-h">Por qué tú</h2>
+ <div class="body">
+  <p>Las Gárgolas fue donde generaciones del género se encontraron en un mismo disco. Esa es la mesa que quiero armar para este álbum.</p>
+  <p>No busco muchos features, busco tres o cuatro que de verdad le sumen a la canción. Si alguna te pega y te viene un artista a la mente, dime cuál canción y con quién. Del resto me encargo yo.</p>
+  <p class="sig">— Roberto</p>
+ </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<style>
+.world h2{margin-bottom:8px}.world>.lede{color:var(--muted);font-style:italic;margin-bottom:28px}
+.side{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,3vw,44px);align-items:center;padding:26px 0}
+.side+.side{border-top:1px solid var(--line)}
+.side.b{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.side.b .copy{order:2}
+.side .when{font-style:italic;color:var(--accent)}
+.side h3{font:400 clamp(2.4rem,4.6vw,4.2rem)/.95 Artico,Arial,sans-serif;letter-spacing:-.06em;margin:6px 0 14px}
+.side.a h3{color:#ffd9c2;text-shadow:3px 3px 0 #c85a3a}.side.b h3{color:#b8ceff;text-shadow:3px 3px 0 #3b3bbf}
+.side .copy p{max-width:38ch}.side .on-side{margin-top:12px;color:var(--muted);font-size:15px;font-style:italic}
+.ph{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:clamp(150px,16vw,210px) clamp(150px,16vw,210px);gap:10px}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;border:2px solid var(--ink)}
+.ph img:first-child{grid-row:span 2}.ph img:last-child{grid-column:span 2}
+@media(max-width:720px){.side,.side.b{grid-template-columns:1fr;gap:16px}.side.b .copy{order:0}.ph{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:8px}.ph img{aspect-ratio:3/4;height:auto}.ph img:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}.ph img:last-child{grid-column:auto}}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:clamp(40px,6vw,72px) 0 56px;padding:26px 0;border-top:2px solid var(--ink)}
+.brand p{font-style:italic;color:var(--muted);max-width:50ch}
+</style>
+<section class="world" aria-labelledby="world-h">
+ <h2 id="world-h">Del día a la noche</h2>
+ <p class="lede">Diecinueve canciones en dos lados.</p>
  <article class="side a">
-  <div class="copy"><p class="mono tag">Lado A / Día</p><h3 class="k">casa de campo</h3><p>Un lugar hecho para soltar. Ese día raro en que el cielo tiene un color que casi nunca ves, y te quedas atrapado en el momento perfecto.</p>
-  <ul class="songs mono"><li><b>ahora le da</b></li><li><b>ibiza</b></li><li><b>lo que pase</b></li></ul></div>
+  <div class="copy"><p class="when">Lado A, de día</p><h3>Casa de Campo</h3><p>Un lugar hecho para soltar. Ese día raro en que el cielo tiene un color que casi nunca ves, y te quedas atrapado en el momento perfecto.</p><p class="on-side">Aquí: ahora le da, ibiza, lo que pase.</p></div>
   <div class="ph"><img src="a1.jpg" alt="Club de playa con sombrillas cerradas al atardecer" loading="lazy"><img src="a2.jpg" alt="Arquitectura frente al mar" loading="lazy"><img src="a3.jpg" alt="Habitación abierta al mar con luz suave" loading="lazy"><img src="a4.jpg" alt="Pabellón de espejos en la arena" loading="lazy"></div>
  </article>
  <article class="side b">
-  <div class="copy"><p class="mono tag">Lado B / Noche</p><h3 class="k">boca chica</h3><p>Un lugar que se siente como un recuerdo que extrañas. Luces de motel, agua azul y la madrugada que no se acaba.</p>
-  <ul class="songs mono"><li><b>dreamland</b></li><li><b>zero sentimientos</b></li><li><b>piensas en mi</b></li><li><b>lmk...</b></li><li><b>casa de tu pai</b></li><li><b>claridad</b></li></ul></div>
+  <div class="copy"><p class="when">Lado B, de noche</p><h3>Boca Chica</h3><p>Un lugar que se siente como un recuerdo que extrañas. Luces de motel, agua azul y la madrugada que no se acaba.</p><p class="on-side">Aquí: dreamland, zero sentimientos, piensas en mi, lmk..., casa de tu pai, claridad.</p></div>
   <div class="ph"><img src="b1.jpg" alt="Mujer sentada en un techo de noche" loading="lazy"><img src="b2.jpg" alt="Motel rosado bajo cielo azul" loading="lazy"><img src="b3.jpg" alt="Piscina de noche con luces amarillas" loading="lazy"><img src="b4.jpg" alt="Ventana de azulejos verdes frente al atardecer" loading="lazy"></div>
  </article>
-</section>
-
-<style>
-.route{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);padding:34px 0 44px;border-top:1px solid var(--line)}
-.route h2{font:400 clamp(2rem,4vw,3.6rem)/1 Georgia,serif;letter-spacing:-.055em;margin-top:10px}
-.route .lead{font-size:clamp(16px,1.4vw,19px);margin-bottom:12px}
-.route .sub{color:var(--muted);font-size:14px}
-.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
-.steps li{position:relative;padding:16px 16px 16px 62px;border:1px solid var(--line);background:linear-gradient(90deg,#c49cff0d,transparent);counter-increment:s}
-.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:16px;top:15px;font:400 28px/1 Artico,Arial,sans-serif;color:var(--ember);letter-spacing:-.04em}
-.steps strong{display:block;font-size:16px;margin-bottom:3px}.steps span{color:var(--muted);font-size:14px}
-@media(max-width:720px){.route{grid-template-columns:1fr;gap:18px;padding:24px 0 30px}}
-</style>
-<section class="route" aria-labelledby="route-h">
- <div>
-  <p class="mono tag">Por qué te lo mando a ti</p>
-  <h2 id="route-h">El puente</h2>
- </div>
- <div>
-  <p class="lead">Las Gárgolas fue donde generaciones del género se encontraron en un mismo disco. Esa es la mesa que quiero armar para este álbum.</p>
-  <p class="sub">No busco muchos features, busco tres o cuatro que de verdad le sumen a la canción. Tú sabes mejor que nadie quién va con qué sonido, y una conexión tuya vale más que cualquier pitch que yo pueda mandar.</p>
-  <ol class="steps" style="margin-top:20px">
-   <li><strong>Escucha</strong><span>9 demos, 21 minutos, en el orden en que los pensé.</span></li>
-   <li><strong>Piensa en quién</strong><span>Si una canción te recuerda a un artista, dime cuál y con quién.</span></li>
-   <li><strong>Conecta</strong><span>Yo me encargo del resto: sesión, papeles y visuales.</span></li>
-  </ol>
- </div>
-</section>
-
-<style>
-.listen{max-width:100%;padding:0 0 40px;scroll-margin-top:18px}
-.listen-head{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:20px 0 13px;border-top:1px solid var(--line)}
-.listen h2{font:400 clamp(2rem,4vw,3.6rem)/1 Georgia,serif;letter-spacing:-.055em}
-.status{margin-bottom:14px;color:var(--muted);font-size:13px;max-width:86ch}
-.all{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--accent);border:1px solid var(--line);padding:10px 14px;white-space:nowrap}
-.all:hover{border-color:var(--accent)}
-.track-list{border-top:1px solid var(--line)}
-.track{display:grid;grid-template-columns:36px 1fr 51px 36px 36px;align-items:center;gap:9px;width:100%;padding:10px 9px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.track:hover,.track.on{background:#ffffff0d}
-.track.on .track-title,.track.on .track-num{color:var(--accent)}
-.track-title{display:block;font-size:clamp(16px,2vw,21px);font-weight:700;line-height:1.17;overflow-wrap:anywhere}
-.track-num,.track-time{color:var(--muted)}
-.eq{display:none;align-items:end;gap:2px;height:13px}.eq i{width:3px;background:var(--accent);animation:eq .9s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
-@keyframes eq{from{height:20%}to{height:100%}}
-.track.play .num-t{display:none}.track.play .eq{display:inline-flex}
-.pg{display:block;height:2px;margin-top:7px;background:var(--line);overflow:hidden;visibility:hidden}
-.track.on .pg{visibility:visible}
-.pg b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--ember))}
-.track-icon,.dl{border:1px solid var(--line);border-radius:50%;width:33px;height:33px;display:grid;place-items:center;color:var(--accent);background:transparent;padding:0}
-.track-icon svg,.dl svg{width:13px;height:13px}
-.dl{color:var(--muted);text-decoration:none}.dl:hover{color:var(--ink);border-color:var(--accent)}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.brand p{color:var(--muted);font-size:14px;max-width:60ch}.brand a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#150f1f;background:var(--accent);border:1px solid var(--accent);padding:12px 16px;white-space:nowrap}.brand a:hover{background:var(--ink);border-color:var(--ink)}
-.reply{margin-top:18px;font-size:14px}.reply .mono{display:block;margin-top:8px;color:var(--accent)}
-@media(max-width:720px){.listen-head{align-items:center}.all{padding:8px;font-size:9px}.track{grid-template-columns:23px 1fr 32px 32px;gap:7px;padding:9px 3px}.track-time{display:none}.track-icon,.dl{width:30px;height:30px}}
-</style>
-<section class="listen" id="listen" aria-labelledby="listen-heading">
- <div class="listen-head"><h2 id="listen-heading">Los demos</h2><a class="all mono" href="https://vennord.github.io/alex-gargolas/VENNO-Alex-Gargolas-demos.zip" download="VENNO x Alex Gargolas - demos.zip" target="_blank" rel="noopener">Descargar todo ↓</a></div>
- <p class="status">Estos demos están en proceso: sin master y con producción y grabación todavía cerrándose. <strong>Eddie Ortega se encarga del master del álbum.</strong> Entre sus créditos están las mezclas inmersivas de <i>X 100PRE</i> y <i>EL ÚLTIMO TOUR DEL MUNDO</i> de Bad Bunny, y trabajos con Drake, J Balvin, Nicky Jam, Manuel Turizo, Anuel AA, Eladio Carrión y Dei V.</p>
- <div class="track-list" id="list"></div>
- <p class="reply">Si alguna te pega y te viene un artista a la mente, dime cuál canción y con quién. Del resto me encargo yo.<span class="mono">— Roberto</span></p>
- <div class="brand"><p>¿Quieres ver la dirección visual? El brand book tiene todo el look del álbum.</p><a class="mono" href="https://yocaptainjoe.github.io/venno-brand-book/#intro" target="_blank" rel="noopener">Ver brand book <span aria-hidden="true">↗</span></a></div>
+ <div class="brand"><p>El brand book tiene todo el look del álbum, si quieres verlo completo.</p><a class="btn" href="https://yocaptainjoe.github.io/venno-brand-book/#intro" target="_blank" rel="noopener">Ver brand book <span aria-hidden="true">↗</span></a></div>
 </section>
 </main>
 
 <style>
 .dock{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#120e1afa;border-top:1px solid var(--line);min-height:69px;padding:10px 4vw;padding-bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px}
 .dock[hidden]{display:none}
-.now{display:grid;gap:2px;min-width:0}.now strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now{display:grid;gap:2px;min-width:0}.now strong{font:400 18px/1.1 Artico,Arial,sans-serif;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctl{display:flex;align-items:center;gap:8px;flex:none}
 .ctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;padding:0;color:var(--ink)}
-.ctl button.pp{width:44px;height:44px;background:var(--accent);border-color:var(--accent);color:#150f1f}
+.ctl button.pp{width:44px;height:44px;background:var(--ember);border-color:var(--ember);color:var(--ink)}
 .ctl svg{width:15px;height:15px}
 .dock .t{color:var(--muted);font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;white-space:nowrap}
 .dbar{position:absolute;left:0;right:0;top:-1px;height:2px;cursor:pointer}
@@ -201,7 +189,7 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 </style>
 <div class="dock" id="dock" hidden>
  <div class="dbar"><b id="dBar"></b></div>
- <div class="now" aria-live="polite"><small class="tag mono">Sonando</small><strong id="dT"></strong></div>
+ <div class="now" aria-live="polite"><small class="tag" style="font-style:italic">Sonando</small><strong id="dT"></strong></div>
  <div class="ctl">
   <span class="t" id="dTime"></span>
   <button id="dPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
